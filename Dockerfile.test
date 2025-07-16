@@ -1,0 +1,21 @@
+FROM gradle:8.4.0-jdk17 AS build
+
+WORKDIR /app
+COPY . .
+
+# Run tests and build the application
+RUN gradle clean test bootJar --no-daemon
+
+# Use a smaller runtime image
+FROM eclipse-temurin:17-jre-jammy
+
+WORKDIR /app
+
+# Copy the built JAR file
+COPY --from=build /app/build/libs/*.jar app.jar
+
+# Expose the application port
+EXPOSE 8080
+
+# Set the startup command to run the application
+ENTRYPOINT ["java", "-jar", "app.jar"]

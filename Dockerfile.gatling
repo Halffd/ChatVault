@@ -1,0 +1,12 @@
+FROM denvazh/gatling:latest
+
+WORKDIR /opt/gatling
+
+# Copy Gatling tests
+COPY src/test/kotlin /opt/gatling/user-files/simulations
+
+# Copy test resources
+COPY src/test/resources /opt/gatling/user-files/resources
+
+# Set the entrypoint to run Gatling
+ENTRYPOINT ["/opt/gatling/bin/gatling.sh", "-s", "com.half.chatvault.load.ApiLoadTest"]
